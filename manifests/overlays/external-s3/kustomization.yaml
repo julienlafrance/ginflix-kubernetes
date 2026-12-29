@@ -1,0 +1,16 @@
+# Example: the application with an S3-compatible service that already exists.
+#   1. replace the endpoint (host:port, without a scheme) and the bucket, which must exist;
+#   2. cp secret.example.env secret.env, and fill it in (secret.env is ignored by git);
+#   3. scripts/deploy.sh external-s3
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ginflix
+resources:
+  - ../../base
+configMapGenerator:
+  - name: ginflix-config
+    behavior: merge
+    literals:
+      - GARAGE_ENDPOINT=s3.example.com
+      - GARAGE_USE_SSL=true
+      - GARAGE_BUCKET=video
