@@ -1,0 +1,43 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: ginflix
+resources:
+  - namespace.yaml
+  - mongo.yaml
+  - backend.yaml
+  - streamer.yaml
+  - frontend.yaml
+  - frontend-admin.yaml
+  - ingress.yaml
+
+# The base needs two things from an overlay or a component:
+#   - GARAGE_ENDPOINT (host:port, without a scheme) and GARAGE_USE_SSL in ginflix-config;
+#   - a Secret "ginflix-s3-credentials" with GARAGE_ACCESS_KEY and GARAGE_SECRET_KEY, created
+#     outside of the manifests (never committed).
+configMapGenerator:
+  - name: ginflix-config
+    literals:
+      - GARAGE_BUCKET=video
+      - MONGO_URI=mongodb://mongo-0.mongo:27017/ginflix
+      # Empty: the browser calls /api and /stream on the host that served the page.
+      - BACKEND_URL=
+      - STREAM_URL=
+      - AUTH_DISABLED=true
+
+# Single place where images are chosen. The application images are loaded from local archives
+# (see images/README.md); to use a registry instead, change newName and pin a digest here.
+images:
+  - name: ginflix-backend
+    newName: localhost/ginflix-backend
+    newTag: v1.0
+  - name: ginflix-streamer
+    newName: localhost/ginflix-streamer
+    newTag: v1.0
+  - name: ginflix-frontend
+    newName: localhost/ginflix-frontend
+    newTag: v1.0
+  - name: ginflix-frontend-admin
+    newName: localhost/ginflix-frontend-admin
+    newTag: v1.1
+  - name: mongo
+    newTag: "7.0"

@@ -1,0 +1,13 @@
+# Third-party manifests
+
+Each `upstream.yaml` is the unmodified upstream file; our differences are the patches in the
+`kustomization.yaml` next to it. Both projects are licensed under Apache-2.0 (`LICENSE` in each
+directory). `scripts/check-third-party.sh` downloads the files again and compares them.
+
+| Component | Version | Source | Our patch |
+|---|---|---|---|
+| ingress-nginx | controller-v1.13.3 | `https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.13.3/deploy/static/provider/kind/deploy.yaml` | `nodeSelector` `ingress-ready: "true"` |
+| metrics-server | v0.6.4 | `https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.6.4/components.yaml` | argument `--kubelet-insecure-tls` |
+
+ingress-nginx is retired: its repository is archived. It is
+kept here for a local demonstration only.

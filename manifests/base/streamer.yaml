@@ -1,0 +1,38 @@
+# Read path: serves playlists, segments and thumbnails from the S3 storage.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ginflix-streamer
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ginflix-streamer
+  template:
+    metadata:
+      labels:
+        app: ginflix-streamer
+    spec:
+      containers:
+        - name: streamer
+          image: ginflix-streamer
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ginflix-config
+            - secretRef:
+                name: ginflix-s3-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ginflix-streamer
+spec:
+  type: NodePort
+  selector:
+    app: ginflix-streamer
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30084

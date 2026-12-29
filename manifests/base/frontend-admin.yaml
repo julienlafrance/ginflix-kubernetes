@@ -1,0 +1,36 @@
+# Upload interface, published under /admin: static files served by nginx.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ginflix-frontend-admin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ginflix-frontend-admin
+  template:
+    metadata:
+      labels:
+        app: ginflix-frontend-admin
+    spec:
+      containers:
+        - name: frontend-admin
+          image: ginflix-frontend-admin
+          ports:
+            - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: ginflix-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ginflix-frontend-admin
+spec:
+  type: NodePort
+  selector:
+    app: ginflix-frontend-admin
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30081

@@ -1,0 +1,39 @@
+# REST API. Stores uploads, converts them to HLS with ffmpeg inside the pod, and writes the
+# result to the S3 storage and the metadata to MongoDB.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ginflix-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ginflix-backend
+  template:
+    metadata:
+      labels:
+        app: ginflix-backend
+    spec:
+      containers:
+        - name: backend
+          image: ginflix-backend
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: ginflix-config
+            - secretRef:
+                name: ginflix-s3-credentials
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ginflix-backend
+spec:
+  type: NodePort
+  selector:
+    app: ginflix-backend
+  ports:
+    - port: 8080
+      targetPort: 8080
+      nodePort: 30083
