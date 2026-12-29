@@ -6,8 +6,8 @@ directory). `scripts/check-third-party.sh` downloads the files again and compare
 
 | Component | Version | Source | Our patch |
 |---|---|---|---|
-| ingress-nginx | controller-v1.13.3 | `https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.13.3/deploy/static/provider/kind/deploy.yaml` | `nodeSelector` `ingress-ready: "true"` |
-| metrics-server | v0.6.4 | `https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.6.4/components.yaml` | argument `--kubelet-insecure-tls` |
+| ingress-nginx | controller-v1.15.1 | `https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.15.1/deploy/static/provider/kind/deploy.yaml` | `nodeSelector` `ingress-ready: "true"` |
+| metrics-server | v0.9.2 | `https://github.com/kubernetes-sigs/metrics-server/releases/download/v0.9.2/components.yaml` | argument `--kubelet-insecure-tls` |
 
-ingress-nginx is retired: its repository is archived. It is
+ingress-nginx is retired: its repository is archived and v1.15.1 (March 2026) is the latest release. It is
 kept here for a local demonstration only.
