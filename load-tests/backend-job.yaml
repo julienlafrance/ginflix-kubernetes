@@ -2,13 +2,33 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: backend-load-test
-  namespace: ginflix
 spec:
+  backoffLimit: 0
   template:
     spec:
-      containers:
-        - name: hey-backend
-          image: williamyeh/hey
-          args: ["-c", "20", "-z", "30s", "http://ginflix-backend:8080/api/videos"]
       restartPolicy: Never
-  backoffLimit: 1
+      containers:
+        - name: hey
+          image: williamyeh/hey
+          env:
+            - name: TARGET_URL
+              value: "http://ginflix-backend:8080/api/videos"
+            - name: CLIENTS
+              value: "20"
+            - name: WINDOWS
+              value: "12"
+            - name: WINDOW_SECONDS
+              value: "10"
+          command: ["/bin/sh", "-ec"]
+          # A new hey process per window: its connections are persistent, so a single run would
+          # keep all its clients on the pods that existed when it started.
+          # hey cannot size chunked answers: the bytes received by the pod are recorded as well.
+          args:
+            - |
+              received() { awk '/eth0:/ {print $2}' /proc/net/dev; }
+              for window in $(seq 1 "$WINDOWS"); do
+                echo "### window $window start $(date +%s)"
+                before="$(received)"
+                /hey -c "$CLIENTS" -z "${WINDOW_SECONDS}s" "$TARGET_URL"
+                echo "### received $(($(received) - before)) bytes"
+              done
