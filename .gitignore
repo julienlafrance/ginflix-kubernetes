@@ -1,0 +1,22 @@
+# secrets and local configuration
+.env
+.env.*
+secret.env
+*.pem
+*.key
+
+# kubeconfig of the demo cluster
+.kube/
+
+# application images: not distributed with this repository
+images/*
+!images/README.md
+
+# generated outputs
+load-tests/results/
+*.log
+__pycache__/
+.venv/
+.idea/
+.vscode/
+.DS_Store
