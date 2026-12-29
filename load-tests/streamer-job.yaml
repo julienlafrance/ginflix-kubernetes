@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: streamer-load-test
+  namespace: ginflix
+spec:
+  template:
+    spec:
+      containers:
+        - name: hey-streamer
+          image: williamyeh/hey
+          args: ["-c", "30", "-z", "60s", "http://ginflix-streamer:8080/?file=videos%2Fsample%2Fmaster.m3u8"]
+      restartPolicy: Never
+  backoffLimit: 1

@@ -1,0 +1,14 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: backend-load-test
+  namespace: ginflix
+spec:
+  template:
+    spec:
+      containers:
+        - name: hey-backend
+          image: williamyeh/hey
+          args: ["-c", "20", "-z", "30s", "http://ginflix-backend:8080/api/videos"]
+      restartPolicy: Never
+  backoffLimit: 1
