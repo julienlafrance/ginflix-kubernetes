@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="14" role="img" aria-label="Architecture: the browser reaches the Ingress, which routes to two web interfaces, the backend and the streamer; the backend uses MongoDB and Garage, the streamer reads from Garage">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#666666"/></marker></defs>
+<rect width="960" height="470" fill="#ffffff"/>
+<rect x="150" y="20" width="790" height="430" rx="10" fill="#fafafa" stroke="#c2c2c2" stroke-dasharray="6 4"/>
+<text x="166" y="44" font-size="13" fill="#666666">kind cluster "ginflix": 1 control plane, 2 workers</text>
+<rect x="15" y="205" width="105" height="62" rx="6" fill="#ffffff" stroke="#666666" stroke-width="1.5"/>
+<text x="67.5" y="229" text-anchor="middle" font-weight="600" fill="#191919">Browser</text>
+<text x="67.5" y="248" text-anchor="middle" font-size="12" fill="#666666">127.0.0.1:8080</text>
+<rect x="185" y="205" width="130" height="62" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="250.0" y="229" text-anchor="middle" font-weight="600" fill="#191919">Ingress</text>
+<text x="250.0" y="248" text-anchor="middle" font-size="12" fill="#666666">ingress-nginx</text>
+<rect x="440" y="60" width="190" height="62" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="535.0" y="84" text-anchor="middle" font-weight="600" fill="#191919">Client interface</text>
+<text x="535.0" y="103" text-anchor="middle" font-size="12" fill="#666666">nginx, 1 pod</text>
+<rect x="440" y="150" width="190" height="62" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="535.0" y="174" text-anchor="middle" font-weight="600" fill="#191919">Admin interface</text>
+<text x="535.0" y="193" text-anchor="middle" font-size="12" fill="#666666">nginx, 1 pod</text>
+<rect x="440" y="240" width="190" height="78" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="535.0" y="264" text-anchor="middle" font-weight="600" fill="#191919">Backend</text>
+<text x="535.0" y="283" text-anchor="middle" font-size="12" fill="#666666">API and ffmpeg</text>
+<text x="535.0" y="299" text-anchor="middle" font-size="12" fill="#666666">3 pods, or 1 to 3 (HPA)</text>
+<rect x="440" y="346" width="190" height="78" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="535.0" y="370" text-anchor="middle" font-weight="600" fill="#191919">Streamer</text>
+<text x="535.0" y="389" text-anchor="middle" font-size="12" fill="#666666">reads the video files</text>
+<text x="535.0" y="405" text-anchor="middle" font-size="12" fill="#666666">3 pods, or 1 to 3 (HPA)</text>
+<rect x="760" y="240" width="160" height="78" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="840.0" y="264" text-anchor="middle" font-weight="600" fill="#191919">MongoDB</text>
+<text x="840.0" y="283" text-anchor="middle" font-size="12" fill="#666666">StatefulSet, volume</text>
+<text x="840.0" y="299" text-anchor="middle" font-size="12" fill="#666666">video metadata</text>
+<rect x="760" y="346" width="160" height="78" rx="6" fill="#eaf2fd" stroke="#257de0" stroke-width="1.5"/>
+<text x="840.0" y="370" text-anchor="middle" font-weight="600" fill="#191919">Garage (S3)</text>
+<text x="840.0" y="389" text-anchor="middle" font-size="12" fill="#666666">StatefulSet, volume</text>
+<text x="840.0" y="405" text-anchor="middle" font-size="12" fill="#666666">segments, thumbnails</text>
+<path d="M120 236 H181" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M315 236 C350 236 350 91 385 91 H436" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="409" y="84" text-anchor="middle" font-size="12" fill="#191919">/</text>
+<path d="M315 236 C350 236 350 181 385 181 H436" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="409" y="174" text-anchor="middle" font-size="12" fill="#191919">/admin</text>
+<path d="M315 236 C350 236 350 279 385 279 H436" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="409" y="272" text-anchor="middle" font-size="12" fill="#191919">/api</text>
+<path d="M315 236 C350 236 350 385 385 385 H436" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="409" y="378" text-anchor="middle" font-size="12" fill="#191919">/stream</text>
+<path d="M630 270 H756" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="693" y="262" text-anchor="middle" font-size="12" fill="#191919">metadata</text>
+<path d="M630 296 C690 296 690 368 756 368" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="706" y="326" text-anchor="start" font-size="12" fill="#191919">upload</text>
+<path d="M630 400 H756" fill="none" stroke="#666666" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="680" y="392" text-anchor="middle" font-size="12" fill="#191919">read</text>
+</svg>

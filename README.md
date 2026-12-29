@@ -5,6 +5,8 @@
 Kubernetes manifests for a small video streaming platform: a backend that converts uploads to
 HLS, a streamer, two web interfaces, MongoDB, and S3 storage inside the cluster (Garage).
 
+![Architecture](docs/architecture.svg)
+
 ## Try it
 
 Requirements: Linux amd64, Docker, kind 0.33, kubectl 1.37, make, curl, jq (python3
@@ -19,6 +21,11 @@ make clean       # deletes the cluster
 ```
 
 Client interface: <http://localhost:8080/>. Admin interface: <http://localhost:8080/admin/>.
+
+The measured autoscaling run is in [`results/autoscaling/`](results/autoscaling/).
+
+Start reading at `manifests/base/`, then `manifests/overlays/hpa/`, `scripts/smoke-test.sh` and
+`tests/check_manifests.py`.
 
 ## Known problems of the application images
 
