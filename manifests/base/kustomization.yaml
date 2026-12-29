@@ -40,4 +40,5 @@ images:
     newName: localhost/ginflix-frontend-admin
     newTag: v1.1
   - name: mongo
-    newTag: "7.0"
+    newTag: 7.0.50
+    digest: sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
