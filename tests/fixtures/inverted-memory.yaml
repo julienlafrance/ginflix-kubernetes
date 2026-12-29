@@ -1,0 +1,27 @@
+# Negative control: the memory request is above the limit. This was a real mistake in an earlier
+# version of the project: the API server refuses such a Deployment, but schema validation
+# (kubeconform, --dry-run=client) accepts it.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inverted-memory
+  namespace: ginflix
+spec:
+  selector:
+    matchLabels:
+      app: inverted-memory
+  template:
+    metadata:
+      labels:
+        app: inverted-memory
+    spec:
+      containers:
+        - name: backend
+          image: localhost/ginflix-backend:v1.0
+          resources:
+            requests:
+              cpu: 500m
+              memory: 4Gi
+            limits:
+              cpu: 1000m
+              memory: 512Mi
