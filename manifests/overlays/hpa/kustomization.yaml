@@ -8,10 +8,10 @@ resources:
   - hpa.yaml
 patches:
   - path: resources.yaml
+  # The autoscaler owns the replica count: a fixed value would reset it on every apply.
   - target:
       kind: Deployment
       name: ginflix-(backend|streamer)
     patch: |-
-      - op: replace
+      - op: remove
         path: /spec/replicas
-        value: 1
