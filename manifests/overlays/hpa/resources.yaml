@@ -1,4 +1,6 @@
 # Utilization targets of the autoscaler are percentages of the CPU *requests* below.
+# MongoDB gets two CPUs: with 500m it was the bottleneck, and three backends served no more
+# requests than one.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -86,5 +88,5 @@ spec:
               cpu: 100m
               memory: 128Mi
             limits:
-              cpu: 500m
+              cpu: "2"
               memory: 256Mi
