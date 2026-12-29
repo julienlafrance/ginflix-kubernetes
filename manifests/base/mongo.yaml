@@ -36,6 +36,18 @@ spec:
           volumeMounts:
             - name: mongo-data
               mountPath: /data/db
+          # TCP only: detects a closed port, not a frozen server. The alternative, starting
+          # mongosh every few seconds, is heavy.
+          readinessProbe:
+            tcpSocket:
+              port: 27017
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: 27017
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            failureThreshold: 6
   volumeClaimTemplates:
     - metadata:
         name: mongo-data
