@@ -1,6 +1,3 @@
-# The application images are not public, so the application itself is never started here:
-# "make demo" has to be run by hand. What this workflow proves is limited to the manifests,
-# the scripts and the in-cluster storage.
 name: CI
 
 on:
@@ -21,17 +18,21 @@ jobs:
       - run: make lint
       - run: make test
 
-  server:
-    name: API server validation and S3 storage (application not started)
+  demo:
+    name: Demonstration on a kind cluster
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Install kind and kubectl
-        run: |
-          curl -fsSLo kind https://github.com/kubernetes-sigs/kind/releases/download/v0.33.0/kind-linux-amd64
-          echo "aee6151561422756b764a4ae28e7f44cda5af5a9eead3cc9985112b1de8d8e0d  kind" | sha256sum --check
-          release=https://dl.k8s.io/release/v1.37.4/bin/linux/amd64
-          curl -fsSLO "$release/kubectl"
-          echo "$(curl -fsSL "$release/kubectl.sha256")  kubectl" | sha256sum --check
-          sudo install kind kubectl /usr/local/bin/
+      - run: scripts/install-tools.sh
       - run: make test-server
+      - run: make demo
+      - run: make delete-block-test
+      - run: make persistence-test
+      - name: State of the cluster
+        if: failure()
+        run: |
+          export KUBECONFIG=.kube/config
+          kubectl get pods --all-namespaces --output wide
+          kubectl get events --namespace ginflix --sort-by .lastTimestamp
+          df -h /
