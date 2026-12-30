@@ -10,6 +10,7 @@ secret.env
 
 # generated outputs
 load-tests/results/
+screenshots/
 *.log
 __pycache__/
 .venv/

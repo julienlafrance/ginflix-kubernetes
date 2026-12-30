@@ -2,7 +2,7 @@
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
-.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test delete-block-test delete-bug \
+.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test browser-test delete-block-test delete-bug \
   test test-server lint clean
 
 help:             ## List the targets
@@ -28,6 +28,9 @@ deploy-hpa:       ## Switch the running demo to the autoscaled variant
 
 load-test:        ## Load the backend and the streamer, record the autoscaling (about 10 minutes)
 	@scripts/load-test.sh
+
+browser-test:     ## Upload and play a video in a headless Chromium, take screenshots
+	@scripts/browser-test.sh
 
 delete-block-test: ## Try to delete a video through the Ingress, check that nothing is erased
 	@scripts/delete-block-test.sh
