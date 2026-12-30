@@ -37,8 +37,8 @@ only. What the extra pods bring depends on the service and on the machine ("1 po
 ![Ready pods and CPU during the 8 vCPU run](results/autoscaling/overview.svg)
 
 The 3.8 flatters the autoscaler: a single pod is throttled by its CPU limit in 95 to 98 % of the
-scheduling periods, and serves 2.8 to 2.9 times more with `GOMAXPROCS=1`. On 4 vCPUs, two runs gave
-1.05 and 1.2. The streamer gains almost nothing, for a reason not identified. Method, repeated runs
+scheduling periods, and serves 2.8 to 2.9 times more with `GOMAXPROCS=1`. On 4 vCPUs, three runs
+gave 0.95, 1.05 and 1.2. The streamer gains almost nothing, for a reason not identified. Method, repeated runs
 and raw data: [`results/`](results/README.md).
 
 ## Try it

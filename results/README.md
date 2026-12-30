@@ -23,11 +23,13 @@ every answer was a 200.
 | | streamer | 152 | 143 | 0.9 | 299 ms | 279 ms |
 | `autoscaling-4vcpu-repeat/`, 4 vCPUs, 15.5 GiB, 80 s of load | backend | 2,452 | 2,931 | 1.2 | 25.5 ms | 17.4 ms |
 | | streamer | 152 | 134 | 0.9 | 280 ms | 293 ms |
+| `autoscaling-4vcpu-repeat2/`, same machine, 80 s of load | backend | 2,731 | 2,587 | 0.95 | 25.7 ms | 19.6 ms |
+| | streamer | 141 | 127 | 0.9 | 297 ms | 318 ms |
 | `autoscaling-mongo-500m/`, MongoDB limited to 500m | backend | 1,594 | 1,424 | 0.9 | 76.1 ms | 75.4 ms |
 | | streamer | 142 | 164 | 1.2 | 398 ms | 242 ms |
 
 "1 pod" is the first window, "3 pods" the median of the last seven (the last four for
-the 80 s run).
+the 80 s runs).
 
 - **Three pods serving more than three times the requests of one** means that the single pod is
   handicapped. It is throttled in 95 to 98 % of the CPU scheduling periods: the Go runtime starts one
@@ -35,9 +37,11 @@ the 80 s run).
   pod serves 2.8 to 2.9 times more: 4,679 to 4,725 req/s instead of 1,588 to 1,694 in the first
   series, 3,832 to 3,974 instead of 1,390 to 1,400 in the second (`gomaxprocs.txt`). The manifests do
   not set this variable, so the figures above include the handicap.
-- **On 4 vCPUs the backend gains 5 to 20 %.** The pods, MongoDB and the load generator share
+- **On 4 vCPUs the backend gains between -5 % and +20 %.** The pods, MongoDB and the load generator share
   four processors. One pod alone does better there than on 8 vCPUs, which fits the explanation
-  above (4 threads instead of 8), but this was not tested separately.
+  above (4 threads instead of 8), but this was not tested separately. Two more
+  80 s runs were made and their data not kept: from the first to the last window, the backend went
+  from 2,617 to 2,877 and from 2,280 to 2,644 req/s.
 - **MongoDB comes first.** With its original limit of 500m, three backends served no more requests
   than one. The `hpa` overlay gives it 2 CPUs. To replay that run, set the limit back in
   `manifests/overlays/hpa/resources.yaml`.
