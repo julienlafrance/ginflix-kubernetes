@@ -6,6 +6,6 @@ resources:
   - backend-job.yaml
   - streamer-job.yaml
 images:
-  # hey 0.1.x, image of 2019 (amd64 only)
+  # the image has no version tag; it dates from 2019 and is amd64 only
   - name: williamyeh/hey
     digest: sha256:6e63ae9c5801204cf7abe22c9ddf82d1bcbc7140ffd206a9bd83a8a643dcd6f2

@@ -14,16 +14,17 @@ jobs:
     name: Lint and manifest rules
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: make lint
       - run: make test
+      - run: make check-third-party
 
   demo:
     name: Demonstration on a kind cluster
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: scripts/install-tools.sh
       - run: make test-server
       - run: make demo

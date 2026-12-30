@@ -3,7 +3,8 @@ SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
 .PHONY: help cluster demo smoke-test persistence-test s3-check deploy-hpa load-test gomaxprocs-test \
-  browser-test delete-block-test delete-bug test test-server lint clean
+  browser-test delete-block-test delete-bug test test-server \
+  check-third-party lint clean
 
 help:             ## List the targets
 	@grep -E '^[a-z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-17s %s\n", $$1, $$2}'
@@ -46,6 +47,9 @@ test:             ## Check the rendered manifests, without a cluster
 
 test-server:      ## Check the manifests and the storage on a real cluster, without the application
 	@scripts/test-server.sh
+
+check-third-party: ## Compare the vendored manifests with the files published upstream
+	@scripts/check-third-party.sh
 
 lint:             ## YAML style, ShellCheck, Kubernetes schemas
 	@scripts/lint.sh

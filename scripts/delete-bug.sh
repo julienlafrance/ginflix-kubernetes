@@ -37,3 +37,6 @@ report "before"
 curl --silent --show-error --fail --request DELETE "$BACKEND/api/video/delete?id=$(jq -r '.[0].id' <<<"$videos")"
 printf '\n'
 report "after"
+step "What the backend logged"
+kn logs --selector app=ginflix-backend --since=15s --tail=-1 | sed 's/\x1b\[[0-9;]*m//g; s/^/    /' |
+  grep 'function=deleteFromS3 .*prefix='

@@ -1,7 +1,12 @@
-date: 2026-12-30T12:31:53Z
+date: 2026-12-30T13:56:00Z
 
 ==> Deleting one video, directly on the backend Service
     before: 36 objects, 3 video(s) listed, 3 readable
 {"message":"Video successfully deleted"}
 
     after: 0 objects, 2 video(s) listed, 0 readable
+
+==> What the backend logged
+    2026-12-30T13:56:02Z DBG Checking prefix validity function=deleteFromS3 hls_url= prefix=
+    2026-12-30T13:56:02Z DBG Listing objects to delete function=deleteFromS3 hls_url= prefix=
+    2026-12-30T13:56:02Z INF Successfully deleted all objects with prefix function=deleteFromS3 hls_url= prefix=

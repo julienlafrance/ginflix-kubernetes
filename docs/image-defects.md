@@ -6,7 +6,8 @@ demonstration in December 2026. They cannot be fixed from the manifests, only co
 
 ## Deleting one video erases the whole bucket
 
-The backend looks up the files of the video with an empty prefix, which matches every object.
+The backend lists the files to delete with an empty prefix, which matches every object: its log shows
+`prefix=` followed by nothing.
 Output of `make delete-bug`, which calls the backend directly
 ([`results/delete-bug.txt`](../results/delete-bug.txt)):
 

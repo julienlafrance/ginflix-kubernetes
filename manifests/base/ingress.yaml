@@ -4,6 +4,7 @@ kind: Ingress
 metadata:
   name: ginflix-universal-ingress
   annotations:
+    # Uploads are whole videos. The storage volume is the real limit (5Gi in the demonstration).
     nginx.ingress.kubernetes.io/proxy-body-size: "100g"
 spec:
   ingressClassName: nginx

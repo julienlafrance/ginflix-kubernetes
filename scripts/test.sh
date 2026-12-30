@@ -11,7 +11,9 @@ for overlay in local hpa external-s3; do
 done
 
 step "Negative control: a memory request above its limit must be caught"
-if yq_json < "$ROOT/tests/fixtures/inverted-memory.yaml" | python3 "$ROOT/tests/check_manifests.py" fixture; then
+if output="$(yq_json < "$ROOT/tests/fixtures/inverted-memory.yaml" |
+  python3 "$ROOT/tests/check_manifests.py" fixture 2>&1)"; then
   die "the faulty manifest was accepted"
 fi
-info "ok   refused"
+grep -q 'memory request 4Gi is above its limit 512Mi' <<<"$output" || die "refused for another reason: $output"
+info "ok   refused: ${output#*FAIL }"
