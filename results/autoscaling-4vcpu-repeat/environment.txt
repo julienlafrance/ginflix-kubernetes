@@ -1,0 +1,6 @@
+date: 2026-12-30T13:04:31Z
+cpu: AMD EPYC 7B13 64-Core Processor, 4 threads visible
+memory: 15.5 GiB
+kubernetes: v1.37.0, kind 0.33.0
+docker: 20.10.24+dfsg1
+streamed object: 1190792 bytes
