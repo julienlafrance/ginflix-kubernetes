@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Uploads two generated videos through the admin page and plays one, in a headless Chromium.
-# Downloads a browser image of about 1 GB the first time. Screenshots go to screenshots/.
+# Downloads a large browser image the first time. Screenshots go to screenshots/.
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 source "$ROOT/scripts/tools.sh"

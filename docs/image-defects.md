@@ -41,5 +41,5 @@ KUBECONFIG=.kube/config kubectl -n ginflix delete ingress ginflix-ingress-deny-d
 | `/stream` answers 200 with an empty body when the object is missing or the storage is down | Status codes prove nothing: the smoke test and the load test check contents and sizes |
 | A pod refuses a file name that it has already converted (`mkdir ...: file exists`) | The tests give each upload a new name |
 | A conversion runs in the pod that received the upload. If that pod is removed, the video stays in the `processing` state (checked for 90 s) | Autoscaling can interrupt a conversion: see the limits in the [README](../README.md#limits) |
-| Both pages load `hls.js` from a public CDN, and the client page `keycloak-js@latest` | The browser needs Internet access |
+| Both pages load `hls.js` from a public CDN, and the admin page `keycloak-js@latest` as well | The browser needs Internet access |
 | Admin page v1.0 calls `crypto.randomUUID`, which browsers only provide on HTTPS and `localhost` | The manifests use v1.1, which has a fallback |

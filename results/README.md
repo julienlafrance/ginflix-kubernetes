@@ -19,7 +19,7 @@ every answer was a 200.
 | | streamer | 162 | 161 | 1.0 | 301 ms | 245 ms |
 | `autoscaling-repeat/`, next day | backend | 1,824 | 7,254 | 4.0 | 70.7 ms | 5.8 ms |
 | | streamer | 177 | 192 | 1.1 | 299 ms | 201 ms |
-| `autoscaling-4vcpu/`, 4 vCPUs, 7.7 GiB | backend | 2,651 | 2,791 | 1.1 | 26.9 ms | 17.3 ms |
+| `autoscaling-4vcpu/`, 4 vCPUs, 7.7 GiB | backend | 2,651 | 2,791 | 1.05 | 26.9 ms | 17.3 ms |
 | | streamer | 152 | 143 | 0.9 | 299 ms | 279 ms |
 | `autoscaling-4vcpu-repeat/`, 4 vCPUs, 15.5 GiB, 80 s of load | backend | 2,452 | 2,931 | 1.2 | 25.5 ms | 17.4 ms |
 | | streamer | 152 | 134 | 0.9 | 280 ms | 293 ms |
@@ -30,9 +30,10 @@ every answer was a 200.
 the 80 s run).
 
 - **Three pods serving more than three times the requests of one** means that the single pod is
-  handicapped. It is throttled in 98 % of the CPU scheduling periods: the Go runtime starts one
+  handicapped. It is throttled in 95 to 98 % of the CPU scheduling periods: the Go runtime starts one
   thread per processor of the machine, 8 here, under a limit of 1 CPU. With `GOMAXPROCS=1`, one
-  pod serves 4,679 to 4,725 req/s instead of 1,588 to 1,694 (`gomaxprocs.txt`). The manifests do
+  pod serves 2.8 to 2.9 times more: 4,679 to 4,725 req/s instead of 1,588 to 1,694 in the first
+  series, 3,832 to 3,974 instead of 1,390 to 1,400 in the second (`gomaxprocs.txt`). The manifests do
   not set this variable, so the figures above include the handicap.
 - **On 4 vCPUs the backend gains 5 to 20 %.** The pods, MongoDB and the load generator share
   the same four processors.
