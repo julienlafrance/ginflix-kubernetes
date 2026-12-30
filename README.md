@@ -1,5 +1,7 @@
 # Ginflix on Kubernetes
 
+[![CI](https://github.com/julienlafrance/ginflix-kubernetes/actions/workflows/ci.yml/badge.svg)](https://github.com/julienlafrance/ginflix-kubernetes/actions/workflows/ci.yml)
+
 Kubernetes manifests, autoscaling and tests for a small video streaming platform, running on a
 local [kind](https://kind.sigs.k8s.io/) cluster with one command.
 
