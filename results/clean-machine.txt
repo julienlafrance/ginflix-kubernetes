@@ -1,0 +1,20 @@
+New virtual machine, Debian 12, 4 vCPUs, 15.5 GiB, Docker 20.10.24, on 30 December 2026.
+Durations measured around each command; usage sampled every 2 s, system included.
+
+commit: a18e06f Run the demonstration in the CI workflow
+memory used before (MiB): 505
+disk used before (MiB): 1581
+scripts/install-tools.sh: exit 0 in 2 s
+make demo: exit 0 in 139 s
+peak during make demo: memory 2379 MiB, disk 8320 MiB
+make smoke-test: exit 0 in 16 s
+make lint: exit 0 in 17 s
+make test: exit 0 in 6 s
+make s3-check: exit 0 in 7 s
+make delete-block-test: exit 0 in 1 s
+make persistence-test: exit 0 in 21 s
+make browser-test: exit 0 in 108 s
+WINDOWS=8 make load-test: exit 0 in 420 s
+make delete-bug: exit 0 in 3 s
+peak: memory 3319, disk 10988
+make clean: exit 0 in 4 s

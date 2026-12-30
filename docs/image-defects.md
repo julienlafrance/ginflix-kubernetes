@@ -1,6 +1,7 @@
 # Known defects of the application images
 
-The four images are course material, used as they are. These defects were observed in the running
+The four images are course material; only the admin page was changed (last row of the table).
+These defects were observed in the running
 demonstration in December 2026. They cannot be fixed from the manifests, only contained.
 
 ## Deleting one video erases the whole bucket

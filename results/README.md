@@ -51,6 +51,8 @@ each answer is at least as long as the segment. A few empty answers per window w
 - `events.txt`: decisions of the autoscaler; `environment.txt`: machine and versions.
 - `hey-*.txt`: raw output of the load generator, for `autoscaling/` and `autoscaling-4vcpu/` only.
 - `autoscaling/overview.svg` and `details.svg`: drawn by `load-tests/plot.py`.
+- `clean-machine.txt`: the main targets of the Makefile, timed on a new virtual machine with 4 vCPUs.
+- `conversion-memory.txt`: peak memory of a backend pod during a conversion.
 - `gomaxprocs.txt`: one backend pod, with and without `GOMAXPROCS=1`.
 - `delete-bug.txt`: what deleting one video does to the bucket (see
   [`docs/image-defects.md`](../docs/image-defects.md)).
