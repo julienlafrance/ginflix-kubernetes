@@ -26,6 +26,13 @@ def read_objects(stream):
         yield obj
 
 
+def blocks_deletion(ingress):
+    """The backend erases the whole bucket when one video is deleted (docs/image-defects.md)."""
+    denied = ingress["metadata"].get("annotations", {}).get("nginx.ingress.kubernetes.io/denylist-source-range", "")
+    paths = [path["path"] for rule in ingress["spec"]["rules"] for path in rule["http"]["paths"]]
+    return denied == "0.0.0.0/0,::/0" and paths == ["/api/video/delete"]
+
+
 def check(objects, overlay):
     errors = []
     workloads = {}
@@ -51,6 +58,9 @@ def check(objects, overlay):
             for probe in ("readinessProbe", "livenessProbe"):
                 if probe not in container and overlay != "fixture":
                     errors.append(f"{where}: no {probe}")
+
+    if overlay != "fixture" and not any(blocks_deletion(obj) for obj in objects if obj["kind"] == "Ingress"):
+        errors.append(f"{overlay}: no Ingress refuses /api/video/delete")
 
     scalers = [obj for obj in objects if obj["kind"] == "HorizontalPodAutoscaler"]
     if (overlay == "hpa") != bool(scalers):

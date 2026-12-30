@@ -34,6 +34,10 @@ require_cluster() {
   chmod 600 "$KUBECONFIG"
 }
 
+bucket_objects() { # number of objects in the in-cluster bucket
+  kn exec garage-0 -- /garage bucket info video 2>/dev/null | awk '$1 == "Objects:" {print $2}'
+}
+
 wait_ready() { # the first start includes the download of the images, 300 MB for the backend alone
   local object
   for object in $(kn get deployments,statefulsets -o name); do

@@ -2,7 +2,8 @@
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
-.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test test test-server lint clean
+.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test delete-block-test delete-bug \
+  test test-server lint clean
 
 help:             ## List the targets
 	@grep -E '^[a-z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-17s %s\n", $$1, $$2}'
@@ -27,6 +28,12 @@ deploy-hpa:       ## Switch the running demo to the autoscaled variant
 
 load-test:        ## Load the backend and the streamer, record the autoscaling (about 10 minutes)
 	@scripts/load-test.sh
+
+delete-block-test: ## Try to delete a video through the Ingress, check that nothing is erased
+	@scripts/delete-block-test.sh
+
+delete-bug:       ## Show the defect behind that block: ERASES the videos of the demo
+	@scripts/delete-bug.sh
 
 test:             ## Check the rendered manifests, without a cluster
 	@scripts/test.sh

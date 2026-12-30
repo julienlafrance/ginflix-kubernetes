@@ -9,6 +9,7 @@ resources:
   - frontend.yaml
   - frontend-admin.yaml
   - ingress.yaml
+  - ingress-deny-delete.yaml
 
 # The base needs two things from an overlay or a component:
 #   - GARAGE_ENDPOINT (host:port, without a scheme) and GARAGE_USE_SSL in ginflix-config;

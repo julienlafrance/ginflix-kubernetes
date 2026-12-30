@@ -1,0 +1,22 @@
+# Refuses /api/video/delete with a 403. In the backend image, deleting one video erases every
+# object of the bucket (reproduced by "make delete-bug"). Only the Ingress is covered: the
+# Service still accepts the call from inside the cluster.
+# To allow deletions, remove this file from kustomization.yaml, deploy, and delete the Ingress.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ginflix-ingress-deny-delete
+  annotations:
+    nginx.ingress.kubernetes.io/denylist-source-range: "0.0.0.0/0,::/0"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/video/delete
+            pathType: Prefix
+            backend:
+              service:
+                name: ginflix-backend
+                port:
+                  number: 8080
