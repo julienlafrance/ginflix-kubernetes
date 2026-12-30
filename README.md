@@ -90,8 +90,9 @@ among them `load-test` (about 10 minutes), `persistence-test` and `browser-test`
 - **Requests drive the autoscaler, limits protect the node.** The autoscaler compares CPU usage with
   the *request*: 70 % of 500m for the backend, 25 % of 200m for the streamer. The backend may use
   4Gi because `ffmpeg` runs inside the pod: converting a one-minute 720p video peaked at 575 MiB,
-  page cache included ([one run](results/conversion-memory.txt)). My first version had memory requests above their limits; the API server
-  refuses that, schema validation does not, so `make test` now checks it.
+  page cache included ([one run](results/conversion-memory.txt)). My first version had memory
+  requests above their limits; the API server refuses that, schema validation does not, so
+  `make test` now checks it.
 - **One entry point.** The Ingress listens on 127.0.0.1 only and routes by path, so the pages, the
   API and the video come from the same origin. The admin page has its own Ingress object because
   the rewrite annotation applies to a whole object.

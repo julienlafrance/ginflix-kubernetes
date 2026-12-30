@@ -1,16 +1,17 @@
 # Measurements
 
 Produced by `make load-test`, `make gomaxprocs-test` and `make delete-bug` on 29 and 30 December
-2026. The virtual machine (8 vCPUs, AMD EPYC 7B13, 15.5 GiB) also ran the load generator, the
-database and the storage. Compare the shape of the curves, not the absolute values.
+2026, on a virtual machine with 8 vCPUs (AMD EPYC 7B13) and 15.5 GiB unless a row says otherwise.
+It also ran the load generator, the database and the storage. Compare the shape of the curves, not the absolute values.
 
 ## Autoscaling
 
 ![Pods, CPU, throughput and latency over time](autoscaling/details.svg)
 
-Each service is loaded for 120 s, in twelve windows of 10 s (`WINDOWS` changes their number): 20 clients on `/api/videos` for the
-backend, 30 clients on one video segment of 1.17 MB for the streamer. In every run below, both
-services went from 1 to 3 pods and back to 1, and every answer was a 200.
+Each service is loaded for 120 s, in twelve windows of 10 s (`WINDOWS` changes their
+number): 20 clients on `/api/videos` for the backend, 30 clients on one video segment of about
+1.2 MB for the streamer. In every run below, both services went from 1 to 3 pods and back to 1, and
+every answer was a 200.
 
 | Run | Service | Req/s, 1 pod | Req/s, 3 pods | Ratio | p95, 1 pod | p95, 3 pods |
 |---|---|---|---|---|---|---|
@@ -25,8 +26,8 @@ services went from 1 to 3 pods and back to 1, and every answer was a 200.
 | `autoscaling-mongo-500m/`, MongoDB limited to 500m | backend | 1,594 | 1,424 | 0.9 | 76.1 ms | 75.4 ms |
 | | streamer | 142 | 164 | 1.2 | 398 ms | 242 ms |
 
-"1 pod" is the first window, "3 pods" the median of the last seven (the last
-four for the 80 s run).
+"1 pod" is the first window, "3 pods" the median of the last seven (the last four for
+the 80 s run).
 
 - **Three pods serving more than three times the requests of one** means that the single pod is
   handicapped. It is throttled in 98 % of the CPU scheduling periods: the Go runtime starts one
