@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: localhost/ginflix-backend:v1.0
+          image: docker.io/zurban/ginflix-backend@sha256:cbc8d566e6210fec9e871d95cc0dd71fbf4c8b22cf84f44af968b334fe06c088
           resources:
             requests:
               cpu: 500m

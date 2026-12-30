@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# Generates a test video (colour bars, a clock and a tone) with the ffmpeg of the backend image.
+# Generates a test video (colour bars, a clock and a tone) with the ffmpeg of a backend pod, so
+# that this machine needs neither ffmpeg nor a copy of the image.
 # Usage: scripts/make-video.sh <output.mp4> [seconds]
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
-need docker
+need kubectl
+require_cluster
 output="$1"
 seconds="${2:-20}"
-image="$(kubectl kustomize "$ROOT/manifests/base" | awk '$1 == "image:" && $2 ~ /ginflix-backend/ {print $2; exit}')"
 
-docker run --rm --entrypoint ffmpeg "$image" -hide_banner -loglevel error \
+kn exec deployment/ginflix-backend -- ffmpeg -hide_banner -loglevel error \
   -f lavfi -i "testsrc2=size=1280x720:rate=25:duration=$seconds" \
   -f lavfi -i "sine=frequency=440:duration=$seconds" \
   -c:v libx264 -preset veryfast -pix_fmt yuv420p -c:a aac -shortest \

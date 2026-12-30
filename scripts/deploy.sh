@@ -27,6 +27,6 @@ else
   kn delete hpa ginflix-backend-hpa ginflix-streamer-hpa --ignore-not-found >/dev/null
 fi
 
-step "Deploying the '$overlay' overlay"
+step "Deploying the '$overlay' overlay (the first start downloads the images)"
 k apply -k "$dir"
 wait_ready

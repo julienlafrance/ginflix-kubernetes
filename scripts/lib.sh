@@ -34,9 +34,9 @@ require_cluster() {
   chmod 600 "$KUBECONFIG"
 }
 
-wait_ready() {
+wait_ready() { # the first start includes the download of the images, 300 MB for the backend alone
   local object
   for object in $(kn get deployments,statefulsets -o name); do
-    kn rollout status "$object" --timeout=300s
+    kn rollout status "$object" --timeout=600s
   done
 }

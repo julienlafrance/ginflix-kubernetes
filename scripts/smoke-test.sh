@@ -76,7 +76,7 @@ check_playback() { # master playlist, then variants, then segments, as a player 
   ok "thumbnail is a JPEG"
 }
 
-need curl jq docker kubectl
+need curl jq kubectl kind
 require_cluster
 step "Checking $BASE_URL"
 check_page / "Ginflix"

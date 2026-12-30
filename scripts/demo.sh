@@ -5,7 +5,6 @@ source "$(dirname "$0")/lib.sh"
 need docker kind kubectl curl jq
 
 "$ROOT/scripts/create-cluster.sh"
-"$ROOT/scripts/load-images.sh"
 "$ROOT/scripts/deploy.sh" local
 "$ROOT/scripts/smoke-test.sh"
 

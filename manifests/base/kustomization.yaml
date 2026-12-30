@@ -24,21 +24,26 @@ configMapGenerator:
       - STREAM_URL=
       - AUTH_DISABLED=true
 
-# Single place where images are chosen. The application images are loaded from local archives
-# (see images/README.md); to use a registry instead, change newName and pin a digest here.
+# Single place where images are chosen. The digest decides what runs; the tag is for the reader.
+# The admin interface is v1.1: v1.0 calls crypto.randomUUID, which browsers only provide on
+# https:// and localhost, so its uploads fail over plain HTTP under any other host name.
 images:
   - name: ginflix-backend
-    newName: localhost/ginflix-backend
+    newName: docker.io/zurban/ginflix-backend
     newTag: v1.0
+    digest: sha256:cbc8d566e6210fec9e871d95cc0dd71fbf4c8b22cf84f44af968b334fe06c088
   - name: ginflix-streamer
-    newName: localhost/ginflix-streamer
+    newName: docker.io/zurban/ginflix-streamer
     newTag: v1.0
+    digest: sha256:76a50d7b0e48a3810cb66464dd165449c4cf7d18d5e004df08b2d5d41360b3bc
   - name: ginflix-frontend
-    newName: localhost/ginflix-frontend
+    newName: docker.io/zurban/ginflix-frontend
     newTag: v1.0
+    digest: sha256:0e37623039356e8a8666febf80106a50ee24fe5e40bc2c9e1b5068bf38db775e
   - name: ginflix-frontend-admin
-    newName: localhost/ginflix-frontend-admin
+    newName: docker.io/zurban/ginflix-frontend-admin
     newTag: v1.1
+    digest: sha256:e90c29e890102f6971ed5b246de3573a59d192b97212dc46beed53dd904d37a0
   - name: mongo
     newTag: 7.0.50
     digest: sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208

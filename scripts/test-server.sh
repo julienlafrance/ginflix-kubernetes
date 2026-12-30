@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# What can be checked on a real API server without the application images: the server accepts
-# every overlay, refuses the faulty manifest, and the in-cluster S3 storage works.
-# The application itself is NOT started.
+# What a real API server can check without starting the application: it accepts every overlay,
+# refuses the faulty manifest, and the in-cluster S3 storage works.
 set -euo pipefail
 source "$(dirname "$0")/lib.sh"
 source "$ROOT/scripts/tools.sh"

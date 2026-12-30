@@ -1,15 +1,14 @@
-# Shortcuts: each target runs the script of the same name in scripts/ (install runs two).
+# Shortcuts: each target runs a script of scripts/.
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
-.PHONY: help install demo deploy-hpa smoke-test persistence-test s3-check load-test test test-server lint clean
+.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test test test-server lint clean
 
 help:             ## List the targets
 	@grep -E '^[a-z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-17s %s\n", $$1, $$2}'
 
-install:          ## Create the kind cluster "ginflix" and load the images into it
+cluster:          ## Create the kind cluster "ginflix" and its Ingress controller, nothing else
 	@scripts/create-cluster.sh
-	@scripts/load-images.sh
 
 demo:             ## From nothing to a working application with a video (HTTP_PORT=8080)
 	@scripts/demo.sh

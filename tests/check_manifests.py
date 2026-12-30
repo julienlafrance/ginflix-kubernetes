@@ -41,7 +41,7 @@ def check(objects, overlay):
         workloads[name] = obj
         for container in obj["spec"]["template"]["spec"]["containers"]:
             image = container["image"]
-            if not image.startswith("localhost/") and "@sha256:" not in image:
+            if "@sha256:" not in image:
                 errors.append(f"{where}: {image} is not pinned by digest")
             resources = container.get("resources", {})
             for resource, limit in resources.get("limits", {}).items():

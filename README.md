@@ -10,8 +10,7 @@ HLS, a streamer, two web interfaces, MongoDB, and S3 storage inside the cluster 
 ## Try it
 
 Requirements: Linux amd64, Docker, kind 0.33, kubectl 1.37, make, curl, jq (python3
-for the tests), about 13 GB of disk, and the four application images as archives in `images/`
-(they are not distributed: see `images/README.md`).
+for the tests). The images are pulled from Docker Hub.
 
 ```bash
 make demo        # creates the kind cluster "ginflix", deploys, uploads a generated video, checks it
