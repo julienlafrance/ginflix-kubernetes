@@ -38,7 +38,7 @@ bucket_objects() { # number of objects in the in-cluster bucket
   kn exec garage-0 -- /garage bucket info video 2>/dev/null | awk '$1 == "Objects:" {print $2}'
 }
 
-wait_ready() { # the first start includes the download of the images, 300 MB for the backend alone
+wait_ready() { # the first start includes the download of the images
   local object
   for object in $(kn get deployments,statefulsets -o name); do
     kn rollout status "$object" --timeout=600s

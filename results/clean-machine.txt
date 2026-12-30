@@ -18,3 +18,19 @@ WINDOWS=8 make load-test: exit 0 in 420 s
 make delete-bug: exit 0 in 3 s
 peak: memory 3319, disk 10988
 make clean: exit 0 in 4 s
+
+Checks printed by "make demo":
+
+==> Checking http://localhost:8080
+    ok   'Ginflix' page on /
+    ok   'Video Uploader' page on /admin/
+    ok   uploaded ginflix-demo-20261230-125422.mp4 (6146338 bytes)
+    ok   converted in 11s
+    ok   listed by /api/videos
+    ok   master.m3u8 starts with #EXTM3U
+    ok   low.m3u8: first segment is MPEG-TS, 1175564 bytes
+    ok   medium.m3u8: first segment is MPEG-TS, 1940536 bytes
+    ok   high.m3u8: first segment is MPEG-TS, 3712248 bytes
+    ok   thumbnail is a JPEG
+
+==> Smoke test passed

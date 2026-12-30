@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws two figures of a load test from samples.csv and windows.csv. Needs matplotlib.
+"""Draws two figures of a load test from samples.csv and windows.csv. Needs matplotlib (3.11 used).
 
 Usage: plot.py <results directory>
 Writes overview.svg (pods and CPU) and details.svg (with throughput and latency) next to the data.

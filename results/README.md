@@ -60,6 +60,7 @@ each answer is at least as long as the segment. A few empty answers per window w
 - `autoscaling/overview.svg` and `details.svg`: drawn by `load-tests/plot.py` (matplotlib).
 - `clean-machine.txt`: the main targets of the Makefile, timed on a new virtual machine with 4 vCPUs.
 - `conversion-memory.txt`: peak memory of a backend pod during a conversion.
+- `interrupted-conversion.txt`: status of a video whose pod was deleted during the conversion.
 - `gomaxprocs.txt`: one backend pod, with and without `GOMAXPROCS=1`.
 - `delete-bug.txt`: what deleting one video does to the bucket (see
   [`docs/image-defects.md`](../docs/image-defects.md)).

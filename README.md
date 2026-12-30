@@ -34,6 +34,8 @@ only. What the extra pods bring depends on the service and on the machine ("1 po
 | Streamer, 8 vCPUs | 162 | 161 | 1.0 |
 | Streamer, 4 vCPUs | 152 | 143 | 0.9 |
 
+![Ready pods and CPU during the 8 vCPU run](results/autoscaling/overview.svg)
+
 The 3.8 flatters the autoscaler: a single pod is throttled by its CPU limit in 95 to 98 % of the
 scheduling periods, and serves 2.8 to 2.9 times more with `GOMAXPROCS=1`. On 4 vCPUs, two runs gave
 1.05 and 1.2. The streamer gains almost nothing, for a reason not identified. Method, repeated runs
@@ -108,7 +110,7 @@ keep it set. `make help` lists the other targets, among them `load-test` (about 
 - **Liveness probes do not depend on MongoDB or on the storage.** A restart kills the conversions
   running in the pod, so an unavailable dependency makes a pod unready at worst.
 - **No secret in the repository.** The S3 key is generated at deployment, directly in the cluster.
-  The images of the application, of MongoDB and of the storage are pinned by digest.
+  Every image is pinned by digest.
 
 ## Where to start reading
 
@@ -128,12 +130,12 @@ keep it set. `make help` lists the other targets, among them `load-test` (about 
   fixable from the manifests.
 - ingress-nginx is retired upstream. It is fine here; a real deployment should use a maintained
   controller.
-- Not measured: ARM, macOS and Windows, videos longer than four minutes, the loss of a node.
+- Not measured: ARM, macOS and Windows, long videos, the loss of a node.
 
 ## Origin
 
-I did this project on my own in autumn 2025, for a course on Kubernetes. In December 2026 the
-repository was reworked for publication with AI coding agents, under my direction. That rework:
+This was a course assignment at Telecom Paris, autumn 2025, which I did on my own. In December 2026
+the repository was reworked for publication with AI coding agents, under my direction. That rework:
 
 - turned one set of YAML files per variant into a Kustomize base with overlays;
 - moved the S3 storage into the cluster and the credentials out of the manifests;

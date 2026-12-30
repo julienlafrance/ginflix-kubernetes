@@ -1,0 +1,8 @@
+date: 2026-12-30, local overlay with one backend replica
+A 60 s video is uploaded; 4 s later, its backend pod is deleted. Then, every 30 s,
+GET /api/video/status?id=<id> answers:
+
+30 s  {"title":"cut.mp4","status":"processing","processed":false}
+60 s  {"title":"cut.mp4","status":"processing","processed":false}
+90 s  {"title":"cut.mp4","status":"processing","processed":false}
+(fields "id" and "created_at" removed)
