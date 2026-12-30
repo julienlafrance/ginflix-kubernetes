@@ -1,0 +1,8 @@
+TIME                   OBJECT                 MESSAGE
+2026-12-29T21:25:50Z   ginflix-backend-hpa    New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-29T21:26:05Z   ginflix-backend-hpa    New size: 3; reason: cpu resource utilization (percentage of request) above target
+2026-12-29T21:27:50Z   ginflix-backend-hpa    New size: 1; reason: All metrics below target
+2026-12-29T21:29:05Z   ginflix-streamer-hpa   New size: 2; reason: cpu resource utilization (percentage of request) above target
+2026-12-29T21:29:20Z   ginflix-streamer-hpa   New size: 3; reason: cpu resource utilization (percentage of request) above target
+2026-12-29T21:31:36Z   ginflix-streamer-hpa   New size: 2; reason: All metrics below target
+2026-12-29T21:31:51Z   ginflix-streamer-hpa   New size: 1; reason: All metrics below target

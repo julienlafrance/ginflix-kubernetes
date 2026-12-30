@@ -1,0 +1,7 @@
+date: 2026-12-30T12:41:32Z
+
+==> One backend pod, limit of 1 CPU, 8 processors, 20 clients
+    run 1, default     : 1588.0139 req/s, throttled in 200 of 204 periods
+    run 1, GOMAXPROCS=1: 4724.9552 req/s, throttled in 23 of 204 periods
+    run 2, default     : 1694.4819 req/s, throttled in 200 of 205 periods
+    run 2, GOMAXPROCS=1: 4679.2918 req/s, throttled in 10 of 205 periods

@@ -2,8 +2,8 @@
 SHELL := /usr/bin/env bash
 .DEFAULT_GOAL := help
 
-.PHONY: help cluster demo deploy-hpa smoke-test persistence-test s3-check load-test browser-test delete-block-test delete-bug \
-  test test-server lint clean
+.PHONY: help cluster demo smoke-test persistence-test s3-check deploy-hpa load-test gomaxprocs-test \
+  browser-test delete-block-test delete-bug test test-server lint clean
 
 help:             ## List the targets
 	@grep -E '^[a-z0-9_-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-17s %s\n", $$1, $$2}'
@@ -28,6 +28,9 @@ deploy-hpa:       ## Switch the running demo to the autoscaled variant
 
 load-test:        ## Load the backend and the streamer, record the autoscaling (about 10 minutes)
 	@scripts/load-test.sh
+
+gomaxprocs-test:  ## Show how the CPU limit throttles a single backend pod (about 3 minutes)
+	@scripts/gomaxprocs-test.sh
 
 browser-test:     ## Upload and play a video in a headless Chromium, take screenshots
 	@scripts/browser-test.sh

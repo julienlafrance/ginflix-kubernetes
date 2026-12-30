@@ -1,0 +1,7 @@
+date: 2026-12-30T12:31:53Z
+
+==> Deleting one video, directly on the backend Service
+    before: 36 objects, 3 video(s) listed, 3 readable
+{"message":"Video successfully deleted"}
+
+    after: 0 objects, 2 video(s) listed, 0 readable
